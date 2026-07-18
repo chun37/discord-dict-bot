@@ -1,0 +1,17 @@
+[Unit]
+Description=Discord dictionary bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dict-bot
+Group=dict-bot
+WorkingDirectory=/usr/local/lib/dict-bot
+EnvironmentFile=/etc/default/dict-bot
+ExecStart=/usr/local/lib/dict-bot/.venv/bin/python /usr/local/lib/dict-bot/bot.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
